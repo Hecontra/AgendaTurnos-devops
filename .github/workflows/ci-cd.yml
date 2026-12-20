@@ -1,0 +1,205 @@
+name: AgendaTurnos CI/CD
+
+# El pipeline se activa al enviar cambios al repositorio
+# y al crear o actualizar una solicitud de integración.
+on:
+  push:
+  pull_request:
+
+# Se establece acceso de lectura al contenido del repositorio.
+permissions:
+  contents: read
+
+jobs:
+
+  # JOB 1: Construcción de la imagen Docker.
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Descarga el código fuente del repositorio.
+      - name: Obtener código fuente
+        uses: actions/checkout@v4
+
+      # Comprueba la configuración de Docker Compose.
+      - name: Validar Docker Compose
+        run: docker compose config --quiet
+
+      # Construye la imagen utilizando el Dockerfile.
+      - name: Construir imagen Docker
+        run: docker build -t agendaturnos:local .
+
+      # Exporta la imagen para reutilizarla en los siguientes jobs.
+      - name: Exportar imagen Docker
+        run: docker save -o agendaturnos.tar agendaturnos:local
+
+      # Guarda la imagen como artefacto de la ejecución.
+      - name: Almacenar imagen Docker
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagen-agendaturnos
+          path: agendaturnos.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  # JOB 2: Ejecución de pruebas automatizadas.
+  # Requiere que el job build finalice correctamente.
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Obtiene los archivos originales para comparar el contenido.
+      - name: Obtener código fuente
+        uses: actions/checkout@v4
+
+      # Recupera la imagen generada durante la construcción.
+      - name: Descargar imagen Docker
+        uses: actions/download-artifact@v4
+        with:
+          name: imagen-agendaturnos
+
+      # Importa la imagen al entorno de pruebas.
+      - name: Cargar imagen Docker
+        run: docker load -i agendaturnos.tar
+
+      # Inicia un contenedor temporal para realizar las pruebas.
+      - name: Ejecutar contenedor de pruebas
+        run: |
+          docker run -d \
+            --name agendaturnos-test \
+            -p 127.0.0.1:8080:80 \
+            agendaturnos:local
+
+      # Comprueba la existencia de los archivos obligatorios.
+      - name: Validar archivos del proyecto
+        run: |
+          test -s src/index.html
+          test -s src/styles.css
+          test -s src/verificacion.html
+
+      # Comprueba que la página principal responda con HTTP 200
+      # y contenga los elementos principales del portal.
+      - name: Validar página principal
+        run: |
+          codigo=$(curl -sS --retry 5 --retry-connrefused \
+            --retry-delay 1 -o portada.html \
+            -w "%{http_code}" http://localhost:8080/)
+
+          echo "Respuesta HTTP de la página principal: $codigo"
+
+          test "$codigo" = "200"
+          grep -Fq "AgendaTurnos" portada.html
+          grep -Fq "Especialidades médicas" portada.html
+          grep -Fq "Solicitud de hora médica" portada.html
+          grep -Fq "<form" portada.html
+          cmp src/index.html portada.html
+
+          echo "Página principal validada correctamente"
+
+      # Verifica que la hoja de estilos esté disponible
+      # y coincida con la versión del repositorio.
+      - name: Validar hoja de estilos
+        run: |
+          codigo=$(curl -sS -o estilos.css \
+            -w "%{http_code}" http://localhost:8080/styles.css)
+
+          echo "Respuesta HTTP de estilos: $codigo"
+
+          test "$codigo" = "200"
+          cmp src/styles.css estilos.css
+
+          echo "Hoja de estilos validada correctamente"
+
+      # Verifica la disponibilidad y el contenido de la ruta
+      # utilizada para comprobar el estado del servicio.
+      - name: Validar ruta de verificación
+        run: |
+          codigo=$(curl -sS -o verificacion.html \
+            -w "%{http_code}" \
+            http://localhost:8080/verificacion.html)
+
+          echo "Respuesta HTTP de verificación: $codigo"
+
+          test "$codigo" = "200"
+          grep -Fq "Servicio operativo" verificacion.html
+          cmp src/verificacion.html verificacion.html
+
+          echo "Ruta de verificación validada correctamente"
+
+      # Conserva los registros y elimina el contenedor temporal,
+      # incluso cuando alguna comprobación falla.
+      - name: Finalizar entorno de pruebas
+        if: always()
+        run: |
+          docker logs agendaturnos-test || true
+          docker rm -f agendaturnos-test || true
+
+  # JOB 3: Despliegue controlado en un entorno simulado.
+  # Depende de la aprobación de las pruebas automatizadas.
+  deploy:
+    name: Deploy
+    needs: test
+
+    # Solamente permite desplegar ante un push a la rama main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Obtiene el repositorio y la configuración de Docker Compose.
+      - name: Obtener código fuente
+        uses: actions/checkout@v4
+
+      # Recupera la misma imagen que superó las pruebas.
+      - name: Descargar imagen validada
+        uses: actions/download-artifact@v4
+        with:
+          name: imagen-agendaturnos
+
+      # Importa la imagen al entorno de despliegue.
+      - name: Cargar imagen Docker
+        run: docker load -i agendaturnos.tar
+
+      # Despliega la imagen validada sin volver a construirla.
+      - name: Desplegar servicio con Docker Compose
+        run: docker compose up -d --no-build --pull never
+
+      # Comprueba que el servicio web esté en ejecución.
+      - name: Comprobar estado del contenedor
+        run: |
+          docker compose ps
+          docker compose ps --status running --services | grep -x web
+
+      # Comprueba la respuesta HTTP y el contenido esperado.
+      - name: Verificar disponibilidad del servicio
+        run: |
+          codigo=$(curl -sS --retry 5 --retry-connrefused \
+            --retry-delay 1 -o respuesta.html \
+            -w "%{http_code}" \
+            http://localhost:8080/verificacion.html)
+
+          echo "Respuesta HTTP del servicio: $codigo"
+
+          test "$codigo" = "200"
+          grep -F "Servicio operativo" respuesta.html
+
+          echo "Despliegue verificado correctamente"
+
+      # Registra los eventos generados durante el despliegue.
+      - name: Consultar registros del servicio
+        if: always()
+        run: docker compose logs
+
+      # Finaliza el entorno de manera controlada,
+      # incluso cuando la verificación presenta errores.
+      - name: Limpiar entorno de despliegue
+        if: always()
+        run: |
+          docker compose down
+          docker compose ps -a

@@ -1,0 +1,402 @@
+:root {
+    --azul: #123458;
+    --azul-claro: #1769aa;
+    --verde: #00897b;
+    --blanco: #ffffff;
+    --fondo: #f3f7fb;
+    --texto: #334155;
+    --borde: #dce5ee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.encabezado {
+    background: var(--blanco);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--azul);
+}
+
+.logo-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background: var(--verde);
+    color: white;
+    border-radius: 12px;
+    font-size: 32px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--azul);
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--verde);
+}
+
+.portada {
+    background: linear-gradient(120deg, #102d50, #1769aa);
+    color: white;
+    padding: 75px 0;
+}
+
+.portada-contenido {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.portada-texto h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.portada-texto p {
+    font-size: 19px;
+    color: #e0edfa;
+    margin-bottom: 30px;
+}
+
+.boton-principal {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #00796b;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    background: #00695c;
+    transform: translateY(-2px);
+}
+
+.estado-servicio {
+    background: white;
+    color: var(--texto);
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.estado-indicador {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.punto-verde {
+    width: 10px;
+    height: 10px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+.estado-servicio h3 {
+    color: var(--azul);
+    font-size: 24px;
+    margin: 20px 0 10px;
+}
+
+.estado-servicio p {
+    margin-bottom: 8px;
+}
+
+.estado-servicio a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--azul-claro);
+    font-weight: 600;
+}
+
+.seccion {
+    padding: 60px 0;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo-seccion h2 {
+    font-size: 32px;
+    color: var(--azul);
+    margin-bottom: 8px;
+}
+
+.titulo-seccion p {
+    color: #64748b;
+}
+
+.especialidades {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+}
+
+.icono {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f2f1;
+    color: var(--verde);
+    border-radius: 14px;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.tarjeta h3 {
+    color: var(--azul);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.horarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.horarios span {
+    background: #e8f1fc;
+    color: #15549a;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nota-horarios {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.seccion-formulario {
+    background: #e8f0f8;
+    padding: 60px 0;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo label {
+    font-weight: 600;
+    color: var(--azul);
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+    color: var(--texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid #1769aa;
+    outline-offset: 2px;
+}
+
+.formulario-pie {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.formulario-pie button {
+    width: 100%;
+    padding: 15px;
+    background: #52778e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.formulario-pie p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.pie-pagina {
+    background: var(--azul);
+    color: #e2e8f0;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.pie-pagina p {
+    margin: 5px 0;
+}
+
+@media (max-width: 1050px) {
+
+    .especialidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .navegacion {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada-contenido {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .portada-texto h1 {
+        font-size: 36px;
+    }
+
+    .portada {
+        padding: 45px 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .especialidades,
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 26px;
+    }
+
+    .portada-texto h1 {
+        font-size: 30px;
+    }
+
+}

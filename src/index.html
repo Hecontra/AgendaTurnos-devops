@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgendaTurnos | Centro de Atención Médica</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor navegacion">
+
+            <div class="logo">
+                <span class="logo-icono">+</span>
+                <span>AgendaTurnos</span>
+            </div>
+
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#especialidades">Especialidades</a>
+                <a href="#solicitud">Solicitar hora</a>
+                <a href="verificacion.html">Verificación</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="portada" id="inicio">
+
+            <div class="contenedor portada-contenido">
+
+                <div class="portada-texto">
+
+                    <span class="etiqueta">
+                        Red de atención ambulatoria
+                    </span>
+
+                    <h1>Tu salud, nuestra prioridad</h1>
+
+                    <p>
+                        Consulta nuestras especialidades médicas,
+                        revisa los horarios disponibles y solicita
+                        tu próxima hora de atención.
+                    </p>
+
+                    <a href="#solicitud" class="boton-principal">
+                        Solicitar hora médica
+                    </a>
+
+                </div>
+
+                <div class="estado-servicio">
+
+                    <div class="estado-indicador">
+                        <span class="punto-verde"></span>
+                        Servicio disponible
+                    </div>
+
+                    <h3>Estado del servicio</h3>
+
+                    <p>Portal de atención médica</p>
+
+                    <p>Estado simulado del sistema</p>
+
+                    <a href="verificacion.html">
+                        Verificar disponibilidad
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="contenedor seccion" id="especialidades">
+
+            <div class="titulo-seccion">
+                <h2>Especialidades médicas</h2>
+                <p>Consulta nuestros horarios disponibles de atención.</p>
+            </div>
+
+            <div class="especialidades">
+
+                <article class="tarjeta">
+
+                    <div class="icono">✚</div>
+
+                    <h3>Medicina General</h3>
+
+                    <p>Atención médica integral y preventiva.</p>
+
+                    <div class="horarios">
+                        <span>09:00</span>
+                        <span>11:30</span>
+                        <span>15:00</span>
+                    </div>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">♡</div>
+
+                    <h3>Cardiología</h3>
+
+                    <p>Evaluación y prevención cardiovascular.</p>
+
+                    <div class="horarios">
+                        <span>09:00</span>
+                        <span>11:30</span>
+                        <span>15:00</span>
+                    </div>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">☆</div>
+
+                    <h3>Pediatría</h3>
+
+                    <p>Atención especializada para niños y adolescentes.</p>
+
+                    <div class="horarios">
+                        <span>09:00</span>
+                        <span>11:30</span>
+                        <span>15:00</span>
+                    </div>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">✧</div>
+
+                    <h3>Traumatología</h3>
+
+                    <p>Evaluación de lesiones óseas y musculares.</p>
+
+                    <div class="horarios">
+                        <span>09:00</span>
+                        <span>11:30</span>
+                        <span>15:00</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="nota-horarios">
+                Los horarios publicados corresponden a una simulación.
+            </p>
+
+        </section>
+
+        <section class="seccion-formulario" id="solicitud">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <h2>Solicitud de hora médica</h2>
+                    <p>Completa los siguientes campos de demostración.</p>
+                </div>
+
+                <form class="formulario" autocomplete="off">
+
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre"
+                            placeholder="Nombre ficticio">
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo"
+                            placeholder="ejemplo@example.com">
+                    </div>
+
+                    <div class="campo">
+                        <label for="especialidad">Especialidad</label>
+
+                        <select id="especialidad">
+                            <option value="">Seleccione especialidad</option>
+                            <option>Medicina General</option>
+                            <option>Cardiología</option>
+                            <option>Pediatría</option>
+                            <option>Traumatología</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha">Fecha de atención</label>
+                        <input type="date" id="fecha">
+                    </div>
+
+                    <div class="campo">
+                        <label for="horario">Horario disponible</label>
+
+                        <select id="horario">
+                            <option value="">Seleccione horario</option>
+                            <option>09:00</option>
+                            <option>11:30</option>
+                            <option>15:00</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="centro">Centro médico</label>
+
+                        <select id="centro">
+                            <option value="">Seleccione centro médico</option>
+                            <option>Centro Médico Norte</option>
+                            <option>Centro Médico Centro</option>
+                            <option>Centro Médico Sur</option>
+                        </select>
+                    </div>
+
+                    <div class="formulario-pie">
+
+                        <button type="button" disabled>
+                            Confirmar solicitud
+                        </button>
+
+                        <p>
+                            Formulario de demostración. No ingrese datos
+                            personales reales. No se almacenan solicitudes
+                            ni se generan reservas.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+
+        <div class="contenedor">
+
+            <p>© 2026 AgendaTurnos</p>
+
+            <p>Red de Centros de Atención Ambulatoria</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
