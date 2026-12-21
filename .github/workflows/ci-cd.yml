@@ -86,8 +86,8 @@ jobs:
       # y contenga los elementos principales del portal.
       - name: Validar página principal
         run: |
-          codigo=$(curl -sS --retry 5 --retry-connrefused \
-            --retry-delay 1 -o portada.html \
+          codigo=$(curl -sS --retry 5 --retry-all-errors --max-time 5 \
+            --retry-delay 2 -o portada.html \
             -w "%{http_code}" http://localhost:8080/)
 
           echo "Respuesta HTTP de la página principal: $codigo"
@@ -179,8 +179,8 @@ jobs:
       # Comprueba la respuesta HTTP y el contenido esperado.
       - name: Verificar disponibilidad del servicio
         run: |
-          codigo=$(curl -sS --retry 5 --retry-connrefused \
-            --retry-delay 1 -o respuesta.html \
+          codigo=$(curl -sS --retry 5 --retry-all-errors --max-time 5 \
+            --retry-delay 2 -o respuesta.html \
             -w "%{http_code}" \
             http://localhost:8080/verificacion.html)
 
